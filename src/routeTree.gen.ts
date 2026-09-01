@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TouristikoGrafeioLamiaRouteImport } from './routes/touristiko-grafeio-lamia'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -18,12 +19,18 @@ import { Route as PaymentsRouteImport } from './routes/payments'
 import { Route as ParticipationTermsRouteImport } from './routes/participation-terms'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ExcursionsRouteImport } from './routes/excursions'
+import { Route as EkdromesLamiaRouteImport } from './routes/ekdromes-lamia'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicExcursionImageSplatRouteImport } from './routes/api/public/excursion-image/$'
 
+const TouristikoGrafeioLamiaRoute = TouristikoGrafeioLamiaRouteImport.update({
+  id: '/touristiko-grafeio-lamia',
+  path: '/touristiko-grafeio-lamia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -69,6 +76,11 @@ const ExcursionsRoute = ExcursionsRouteImport.update({
   path: '/excursions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EkdromesLamiaRoute = EkdromesLamiaRouteImport.update({
+  id: '/ekdromes-lamia',
+  path: '/ekdromes-lamia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -101,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/ekdromes-lamia': typeof EkdromesLamiaRoute
   '/excursions': typeof ExcursionsRoute
   '/faq': typeof FaqRoute
   '/participation-terms': typeof ParticipationTermsRoute
@@ -110,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/touristiko-grafeio-lamia': typeof TouristikoGrafeioLamiaRoute
   '/api/public/excursion-image/$': typeof ApiPublicExcursionImageSplatRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +131,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/ekdromes-lamia': typeof EkdromesLamiaRoute
   '/excursions': typeof ExcursionsRoute
   '/faq': typeof FaqRoute
   '/participation-terms': typeof ParticipationTermsRoute
@@ -126,6 +141,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/touristiko-grafeio-lamia': typeof TouristikoGrafeioLamiaRoute
   '/api/public/excursion-image/$': typeof ApiPublicExcursionImageSplatRoute
 }
 export interface FileRoutesById {
@@ -134,6 +150,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/ekdromes-lamia': typeof EkdromesLamiaRoute
   '/excursions': typeof ExcursionsRoute
   '/faq': typeof FaqRoute
   '/participation-terms': typeof ParticipationTermsRoute
@@ -143,6 +160,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/touristiko-grafeio-lamia': typeof TouristikoGrafeioLamiaRoute
   '/api/public/excursion-image/$': typeof ApiPublicExcursionImageSplatRoute
 }
 export interface FileRouteTypes {
@@ -152,6 +170,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/ekdromes-lamia'
     | '/excursions'
     | '/faq'
     | '/participation-terms'
@@ -161,6 +180,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/touristiko-grafeio-lamia'
     | '/api/public/excursion-image/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -168,6 +188,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/ekdromes-lamia'
     | '/excursions'
     | '/faq'
     | '/participation-terms'
@@ -177,6 +198,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/touristiko-grafeio-lamia'
     | '/api/public/excursion-image/$'
   id:
     | '__root__'
@@ -184,6 +206,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/ekdromes-lamia'
     | '/excursions'
     | '/faq'
     | '/participation-terms'
@@ -193,6 +216,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/touristiko-grafeio-lamia'
     | '/api/public/excursion-image/$'
   fileRoutesById: FileRoutesById
 }
@@ -201,6 +225,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
+  EkdromesLamiaRoute: typeof EkdromesLamiaRoute
   ExcursionsRoute: typeof ExcursionsRoute
   FaqRoute: typeof FaqRoute
   ParticipationTermsRoute: typeof ParticipationTermsRoute
@@ -210,11 +235,19 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  TouristikoGrafeioLamiaRoute: typeof TouristikoGrafeioLamiaRoute
   ApiPublicExcursionImageSplatRoute: typeof ApiPublicExcursionImageSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/touristiko-grafeio-lamia': {
+      id: '/touristiko-grafeio-lamia'
+      path: '/touristiko-grafeio-lamia'
+      fullPath: '/touristiko-grafeio-lamia'
+      preLoaderRoute: typeof TouristikoGrafeioLamiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -278,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExcursionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ekdromes-lamia': {
+      id: '/ekdromes-lamia'
+      path: '/ekdromes-lamia'
+      fullPath: '/ekdromes-lamia'
+      preLoaderRoute: typeof EkdromesLamiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -321,6 +361,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
+  EkdromesLamiaRoute: EkdromesLamiaRoute,
   ExcursionsRoute: ExcursionsRoute,
   FaqRoute: FaqRoute,
   ParticipationTermsRoute: ParticipationTermsRoute,
@@ -330,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  TouristikoGrafeioLamiaRoute: TouristikoGrafeioLamiaRoute,
   ApiPublicExcursionImageSplatRoute: ApiPublicExcursionImageSplatRoute,
 }
 export const routeTree = rootRouteImport

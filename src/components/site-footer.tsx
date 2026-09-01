@@ -5,6 +5,8 @@ import logo from "@/assets/logo.png";
 const NAV_LINKS: { label: string; to: string; hash?: string }[] = [
   { label: "Σχετικά με εμάς", to: "/about" },
   { label: "Πρόγραμμα εκδρομών", to: "/excursions" },
+  { label: "Εκδρομές Λαμία", to: "/ekdromes-lamia" },
+  { label: "Τουριστικό γραφείο Λαμία", to: "/touristiko-grafeio-lamia" },
   { label: "Υπηρεσίες", to: "/services" },
   { label: "Επικοινωνία", to: "/contact" },
 ];
