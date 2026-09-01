@@ -11,13 +11,13 @@ export const Route = createFileRoute("/excursions")({
   loader: async () => ({ excursions: await fetchExcursions() }),
   head: () => ({
     meta: [
-      { title: "Εκδρομές — Bekeridis Travel" },
+      { title: "Εκδρομές Λαμία & Φθιώτιδα — Bekeridis Travel" },
       {
         name: "description",
         content:
-          "Έτοιμες προγραμματισμένες εκδρομές και custom διοργανώσεις από την Bekeridis Travel — ημερήσιες, πολυήμερες και προσκυνηματικές.",
+          "Πρόγραμμα εκδρομών από Λαμία & Δομοκό: ημερήσιες, πολυήμερες και προσκυνηματικές εκδρομές με πούλμαν, καθώς και εκδρομές κατά παραγγελία.",
       },
-      { property: "og:title", content: "Εκδρομές — Bekeridis Travel" },
+      { property: "og:title", content: "Εκδρομές Λαμία & Φθιώτιδα — Bekeridis Travel" },
       {
         property: "og:description",
         content:
