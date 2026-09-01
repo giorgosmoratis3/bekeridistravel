@@ -102,13 +102,13 @@ function EkdromesLamiaPage() {
                   {e.image_url && (
                     <img
                       src={e.image_url}
-                      alt={`Εκδρομή από Λαμία — ${e.title}`}
+                      alt={`Εκδρομή από Λαμία — ${e.name}`}
                       loading="lazy"
                       className="w-full h-48 object-cover"
                     />
                   )}
                   <div className="p-6">
-                    <h3 className="font-display text-lg font-bold text-ink">{e.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-ink">{e.name}</h3>
                     <div className="mt-3 flex flex-wrap gap-4 text-xs text-ink/60">
                       {e.location && (
                         <span className="inline-flex items-center gap-1.5">
