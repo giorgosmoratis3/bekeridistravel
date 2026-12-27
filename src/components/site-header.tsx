@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { useT } from "@/i18n";
+import { useLanguage } from "@/i18n";
 import { LanguageToggle } from "@/components/language-toggle";
 
 const NAV = [
@@ -18,7 +18,7 @@ const PHONE = "+306977651811";
 const PHONE_DISPLAY = "6977 651 811";
 
 export function SiteHeader() {
-  const t = useT();
+  const { t, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -49,6 +49,22 @@ export function SiteHeader() {
             : "bg-transparent"
       }`}
     >
+      {!scrolled && (
+        <div className="bg-[#741f2c] px-4 py-2 text-center text-[11px] leading-snug text-white sm:px-6 sm:text-xs">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-0.5 sm:flex-row sm:gap-3">
+            <span className="font-semibold text-[#f6d89a]">
+              {lang === "en"
+                ? "✦ Merry Christmas & Happy 2027 ✦"
+                : "✦ Καλά Χριστούγεννα & Ευτυχισμένο το 2027 ✦"}
+            </span>
+            <span>
+              {lang === "en"
+                ? "Bekeridis Travel wishes you health, love and a new year filled with beautiful journeys!"
+                : "Το τουριστικό γραφείο Bekeridis Travel σας εύχεται υγεία, αγάπη και μια νέα χρονιά γεμάτη όμορφα ταξίδια!"}
+            </span>
+          </div>
+        </div>
+      )}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 lg:gap-8 h-16 md:h-20">
           {/* Logo */}
