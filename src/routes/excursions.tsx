@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Calendar, Clock, MapPin, Phone } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import servicesBanner from "@/assets/services-banner.jpg";
-import { fetchExcursions, type Excursion } from "@/lib/excursions";
+import { fetchExcursions, isFallback, type Excursion } from "@/lib/excursions";
 
 const PHONE_TEL = "+306977651811";
 const PHONE_LABEL = "6977 651 811";
@@ -86,6 +86,12 @@ function ExcursionsPage() {
             title="ΕΤΟΙΜΕΣ ΕΚΔΡΟΜΕΣ"
             subtitle="Επιλέξτε από τις προγραμματισμένες εκδρομές μας και κλείστε εύκολα τη θέση σας."
           />
+
+          {isFallback(excursions) && (
+            <p className="-mt-4 mb-8 text-center text-sm text-ink/70">
+              Οι ημερομηνίες αφορούν το προηγούμενο πρόγραμμα. Επιβεβαιώστε τη διαθεσιμότητα τηλεφωνικά.
+            </p>
+          )}
 
           {/* MOBILE — 2-col grid */}
           <div className="md:hidden grid grid-cols-2 gap-3">

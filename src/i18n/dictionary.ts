@@ -217,6 +217,9 @@ export const EN: Record<string, string> = {
   "ΛΕΠΤΟΜΕΡΕΙΕΣ": "DETAILS",
 
   // ---- Excursions ----
+  "Προηγ. πρόγραμμα": "Previous programme",
+  "Οι ημερομηνίες αφορούν το προηγούμενο πρόγραμμα. Επιβεβαιώστε τη διαθεσιμότητα τηλεφωνικά.":
+    "Dates refer to the previous programme. Please confirm availability by phone.",
   "Τρίκερι": "Trikeri",
   "23 Μαΐου": "23 May",
   "Μονοήμερη Οδική": "One-day Road Trip",
